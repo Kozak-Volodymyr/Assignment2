@@ -1,8 +1,13 @@
+package com.shpp.p2p.cs.vkozak.assignment2;
+
 import acm.graphics.GOval;
 import com.shpp.cs.a.graphics.WindowProgram;
 
 import java.awt.*;
 
+/**
+ * Task 3:create method drawPaw, when given rest of code
+ **/
 public class Assignment2Part3 extends WindowProgram {
     /* Constants controlling the relative positions of the
      * three toes to the upper-left corner of the pawprint.
@@ -39,6 +44,7 @@ public class Assignment2Part3 extends WindowProgram {
     public static final int APPLICATION_WIDTH = 270;
     public static final int APPLICATION_HEIGHT = 220;
 
+    @Override
     public void run() {
         drawPaw(20, 20);
         drawPaw(180, 70);
@@ -51,34 +57,41 @@ public class Assignment2Part3 extends WindowProgram {
      * @param x The x coord of the up-left corner of the bounding box for the pawprint.
      * @param y The y coord of the up-left corner
      */
-    void drawPaw(double x, double y) {
-        populateWithToes(x,y);
-        addHeel(x,y);
+    private void drawPaw(double x, double y) {
+        populateWithToes(x, y);
+        addHeel(x, y);
     }
 
-    //add heel to paw
-    private void addHeel(double x,double y) {
-        double halfWidth = HEEL_WIDTH/4;
-        double halfHeight = HEEL_HEIGHT/4;
-        GOval g = new GOval(x+HEEL_OFFSET_X-10, y+HEEL_OFFSET_Y-15, HEEL_WIDTH, HEEL_HEIGHT);
-
+    /**
+     * Method used to add heel to paw
+     **/
+    private void addHeel(double x, double y) {
+        double halfWidth = HEEL_WIDTH / 4;
+        double halfHeight = HEEL_HEIGHT / 4;
+        GOval g = new GOval(x + HEEL_OFFSET_X - halfWidth, y + HEEL_OFFSET_Y - halfHeight, HEEL_WIDTH, HEEL_HEIGHT);
         g.setFilled(true);
         g.setFillColor(Color.BLACK);
         add(g);
     }
 
-    //draw three toes and calculate they positions
-    void populateWithToes(double x, double y) {
-        double halfWidth=TOE_WIDTH/2;
-        double halfHeight=TOE_HEIGHT/2;
-        addToes(x+FIRST_TOE_OFFSET_X-halfWidth,y+FIRST_TOE_OFFSET_Y-halfHeight,TOE_WIDTH,TOE_HEIGHT);
-        addToes(x+SECOND_TOE_OFFSET_X-halfWidth,y+SECOND_TOE_OFFSET_Y-halfHeight,TOE_WIDTH,TOE_HEIGHT);
-        addToes(x+THIRD_TOE_OFFSET_X-halfWidth,y+THIRD_TOE_OFFSET_Y-halfHeight,TOE_WIDTH,TOE_HEIGHT);
+    /**
+     * draws 3 toes
+     **/
+    private void populateWithToes(double x, double y) {
+        double halfWidth = TOE_WIDTH / 2;
+        double halfHeight = TOE_HEIGHT / 2;
+        double[] offsetX = new double[]{FIRST_TOE_OFFSET_X, SECOND_TOE_OFFSET_X, THIRD_TOE_OFFSET_X};
+        double[] offsetY = new double[]{FIRST_TOE_OFFSET_Y, SECOND_TOE_OFFSET_Y, THIRD_TOE_OFFSET_Y};
+        for (int i = 0; i < 3; i++) {
+            addToe(x + offsetX[i] - halfWidth, y + offsetY[i] - halfHeight);
+        }
     }
 
-    //used to create toe
-    void addToes(double x, double y,double width,double height) {
-        GOval g1 = new GOval(x, y, width, height);
+    /**
+     * general method for creating toe and adding it to canvas
+     **/
+    private void addToe(double x, double y) {
+        GOval g1 = new GOval(x, y, TOE_WIDTH, TOE_HEIGHT);
         g1.setFillColor(Color.BLACK);
         g1.setFilled(true);
         add(g1);
