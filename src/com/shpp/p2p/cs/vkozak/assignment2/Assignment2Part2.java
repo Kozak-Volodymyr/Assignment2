@@ -39,7 +39,7 @@ public class Assignment2Part2 extends SuperWindowProgram {
     }
 
     /**
-     * Method used to find size of circles dynamically
+     * Method used to find size of circles dynamically based on lesser variable of height or width
      */
     private double determineSizeOfOvalsBasedOnLesserVariable() {
         int lesserVariable = getWidth() > getHeight() ? getHeight() : getWidth();
