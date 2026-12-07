@@ -1,19 +1,25 @@
 package com.shpp.p2p.cs.vkozak.assignment2;
 
-import acm.graphics.GOval;
-import com.shpp.cs.a.graphics.WindowProgram;
-
 import java.awt.*;
 
 /**
  * Task 3:create method drawPaw, when given rest of code
  **/
-public class Assignment2Part3 extends WindowProgram {
+public class Assignment2Part3 extends SuperWindowProgram {
+    public static final int APPLICATION_WIDTH = 270;
+    public static final int APPLICATION_HEIGHT = 220;
+
+    /**
+     * Specify color of paw
+     */
+    static final Color COLOR_OF_PAW = Color.BLACK;
+
+    /**
+     * Number of toes in our program
+     */
+    static final int NUMBER_OF_TOES = 3;
     /* Constants controlling the relative positions of the
      * three toes to the upper-left corner of the pawprint.
-     *
-     * (Yes, I know that actual pawprints have four toes.
-     * Just pretend it's a cartoon animal. ^_^)
      */
     static final double FIRST_TOE_OFFSET_X = 0;
     static final double FIRST_TOE_OFFSET_Y = 20;
@@ -36,16 +42,9 @@ public class Assignment2Part3 extends WindowProgram {
     static final double HEEL_WIDTH = 40;
     static final double HEEL_HEIGHT = 60;
 
-    /* The default W and H of the window. These constants will tell Java to
-     * create a window whose size is *approximately* given by these dimensions. You should
-     * not directly use these constants in your program; instead, use getWidth() and
-     * getHeight(), which return the *exact* width and height of the window.
-     */
-    public static final int APPLICATION_WIDTH = 270;
-    public static final int APPLICATION_HEIGHT = 220;
-
     @Override
     public void run() {
+        setTitle("Pawprints");
         drawPaw(20, 20);
         drawPaw(180, 70);
     }
@@ -58,42 +57,14 @@ public class Assignment2Part3 extends WindowProgram {
      * @param y The y coord of the up-left corner
      */
     private void drawPaw(double x, double y) {
-        populateWithToes(x, y);
-        addHeel(x, y);
-    }
-
-    /**
-     * Method used to add heel to paw
-     **/
-    private void addHeel(double x, double y) {
-        double halfWidth = HEEL_WIDTH / 4;
-        double halfHeight = HEEL_HEIGHT / 4;
-        GOval g = new GOval(x + HEEL_OFFSET_X - halfWidth, y + HEEL_OFFSET_Y - halfHeight, HEEL_WIDTH, HEEL_HEIGHT);
-        g.setFilled(true);
-        g.setFillColor(Color.BLACK);
-        add(g);
-    }
-
-    /**
-     * draws 3 toes
-     **/
-    private void populateWithToes(double x, double y) {
-        double halfWidth = TOE_WIDTH / 2;
-        double halfHeight = TOE_HEIGHT / 2;
         double[] offsetX = new double[]{FIRST_TOE_OFFSET_X, SECOND_TOE_OFFSET_X, THIRD_TOE_OFFSET_X};
         double[] offsetY = new double[]{FIRST_TOE_OFFSET_Y, SECOND_TOE_OFFSET_Y, THIRD_TOE_OFFSET_Y};
-        for (int i = 0; i < 3; i++) {
-            addToe(x + offsetX[i] - halfWidth, y + offsetY[i] - halfHeight);
+
+        /* Cycle used to create toes based on number of toes */
+        for (int i = 0; i < NUMBER_OF_TOES; i++) {
+            createOvalWithColorOrFillColor(x + offsetX[i], y + offsetY[i], TOE_WIDTH, TOE_HEIGHT, COLOR_OF_PAW, true);
         }
+        createOvalWithColorOrFillColor(x + HEEL_OFFSET_X, y + HEEL_OFFSET_Y, HEEL_WIDTH, HEEL_HEIGHT, COLOR_OF_PAW, true); //create heel of paw
     }
 
-    /**
-     * general method for creating toe and adding it to canvas
-     **/
-    private void addToe(double x, double y) {
-        GOval g1 = new GOval(x, y, TOE_WIDTH, TOE_HEIGHT);
-        g1.setFillColor(Color.BLACK);
-        g1.setFilled(true);
-        add(g1);
-    }
 }

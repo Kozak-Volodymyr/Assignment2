@@ -9,15 +9,48 @@ import java.awt.*;
 /**
  * Task 4:create flag and label it at the right end of window
  **/
-public class Assignment2Part4 extends WindowProgram {
-    /* Constraints used to create flag, users can change them*/
+public class Assignment2Part4 extends SuperWindowProgram {
+
+    /**
+     * Constraint used to create flag, users can specify flag's width
+     */
     private static final double FLAG_WIDTH = 300;
-    private static final int FLAG_HEIGHT = 100;
+
+    /**
+     * Constraint used to create flag, users can specify flag's height
+     */
+    private static final double FLAG_HEIGHT_OF_COLUMN = 100;
+
+    /**
+     * Constraint used to specify number of columns in flag
+     */
+    private static final int COLUMNS_OF_FLAG = 2;
+
+    /**
+     * Specify color of upper column of flag
+     */
+    private static final Color COLOR_OF_UPPER_COLUMN_OF_FLAG = Color.WHITE;
+
+    /**
+     * Specify color of lower column of flag
+     */
+    private static final Color COLOR_OF_LOWER_COLUMN_OF_FLAG = Color.RED;
+
+    /**
+     * Specify color of background of canvas
+     */
+    private static final Color COLOR_OF_BACKGROUND = Color.GRAY;
 
     @Override
     public void run() {
-        drawColumnOfTheFlag((getWidth() - FLAG_WIDTH) / 2, getHeight() / 2 - FLAG_HEIGHT, FLAG_WIDTH, FLAG_HEIGHT, Color.WHITE, Color.BLACK);
-        drawColumnOfTheFlag((getWidth() - FLAG_WIDTH) / 2, getHeight() / 2, FLAG_WIDTH, FLAG_HEIGHT, Color.RED, Color.BLACK);
+        setTitle("Flag");
+        setBackground(COLOR_OF_BACKGROUND);
+        Color[] colors = new Color[]{COLOR_OF_UPPER_COLUMN_OF_FLAG, COLOR_OF_LOWER_COLUMN_OF_FLAG};
+
+        /* Use cycle to draw columns based on their number*/
+        for (int col = 0; col < COLUMNS_OF_FLAG; col++) {
+            createRectangle(((double) getWidth() / 2 - FLAG_WIDTH / 2.0), ((double) getHeight() / 2 - ((1 - col) * FLAG_HEIGHT_OF_COLUMN)), FLAG_WIDTH, FLAG_HEIGHT_OF_COLUMN, colors[col], true);
+        }
         addLabelText();
     }
 
@@ -25,24 +58,11 @@ public class Assignment2Part4 extends WindowProgram {
      * Label created flag at the right end of window
      **/
     private void addLabelText() {
-        GLabel gLabel = new GLabel("Flag of Poland", getWidth(), getHeight());
-
+        GLabel labelOfFlag = new GLabel("Flag of Poland");
         /* Variable used to get width of text label */
-        double valueOfLabel = gLabel.getWidth();
-        gLabel = new GLabel("Flag of Poland", getWidth() - valueOfLabel, getHeight());
-        add(gLabel);
+        double valueOfLabel = labelOfFlag.getWidth();
+        labelOfFlag.setLocation((getWidth() - valueOfLabel), getHeight() - labelOfFlag.getDescent());
+        add(labelOfFlag);
     }
 
-    /**
-     * Method used to draw part of flag
-     **/
-    private void drawColumnOfTheFlag(double x, double y, double width, double height, Color color, Color fillColor) {
-        GRect gPartOfFlag = new GRect(x, y, width, height);
-        gPartOfFlag.setFilled(true);
-        gPartOfFlag.setFillColor(color);
-
-        /* Used to create border of flag */
-        gPartOfFlag.setColor(fillColor);
-        add(gPartOfFlag);
-    }
 }

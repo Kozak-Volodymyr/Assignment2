@@ -1,57 +1,61 @@
 package com.shpp.p2p.cs.vkozak.assignment2;
 
-import acm.graphics.GOval;
-import acm.graphics.GRect;
-import com.shpp.cs.a.graphics.WindowProgram;
-
-import java.awt.*;
+import java.awt.Color;
 
 /**
  * Task 2:create white rectangle in centers of four circles located at the ends of window
  **/
-public class Assignment2Part2 extends WindowProgram {
+public class Assignment2Part2 extends SuperWindowProgram {
+    public static final int APPLICATION_WIDTH = 200;
+    public static final int APPLICATION_HEIGHT = 150;
 
-    /* Constant which can be changed by user and determine size of circles*/
-    private static final int OVALS_SIZE = 50;
+    /**
+     * Determine number of circles in our program
+     */
+    private static final int NUMBER_OF_CIRCLES = 4;
 
-    /* Constant which calculated by dividing size by 2 and inflict oval's center*/
-    private static final int OVALS_CENTER = OVALS_SIZE / 2;
+    /**
+     * Determine color of background and rectangle
+     */
+    private static Color COLOR_OF_BACKGROUND_AND_RECTANGLE = Color.WHITE;
+
+    /**
+     * Determine color of circles
+     */
+    private static Color COLOR_OF_CIRCLES = Color.BLACK;
+
 
     @Override
     public void run() {
-        populateWithOvals();
-        createRectangle((getWidth() - OVALS_SIZE) , (getHeight() - OVALS_SIZE));
+        setBackground(COLOR_OF_BACKGROUND_AND_RECTANGLE);
+        setTitle("IllusoryContours");
 
+        double sizeOfCircle = determineSizeOfOvalsBasedOnLesserVariable();
+        double radiusOfCircle = sizeOfCircle / 2;
+
+        populateWithOvals(sizeOfCircle);
+        createRectangle(radiusOfCircle, radiusOfCircle, (getWidth() - sizeOfCircle), (getHeight() - sizeOfCircle), COLOR_OF_BACKGROUND_AND_RECTANGLE, true);
+
+    }
+
+    /**
+     * Method used to find size of circles dynamically
+     */
+    private double determineSizeOfOvalsBasedOnLesserVariable() {
+        int lesserVariable = getWidth() > getHeight() ? getHeight() : getWidth();
+        return (double) lesserVariable / NUMBER_OF_CIRCLES;
     }
 
     /**
      * Method used to create four circles at the ends of window
-     **/
-    public void populateWithOvals() {
-        createOvals(getWidth() - getWidth(), getHeight() - getHeight(), OVALS_SIZE, OVALS_SIZE);
-        createOvals(getWidth() - OVALS_SIZE, getHeight() - OVALS_SIZE, OVALS_SIZE, OVALS_SIZE);
-        createOvals(getWidth() - OVALS_SIZE, getHeight() - getHeight(), OVALS_SIZE, OVALS_SIZE);
-        createOvals(getWidth() - getWidth(), getHeight() - OVALS_SIZE, OVALS_SIZE, OVALS_SIZE);
+     */
+    public void populateWithOvals(double sizeOfCircle) {
+        for (int column = 0; column < NUMBER_OF_CIRCLES / 2; column++) {
+            for (int row = 0; row < NUMBER_OF_CIRCLES / 2; row++) {
+                createOvalWithColorOrFillColor(row * getWidth() - row * sizeOfCircle, column * getHeight() - column * sizeOfCircle, sizeOfCircle, sizeOfCircle, COLOR_OF_CIRCLES, true);
+            }
+        }
     }
 
-    /**
-     * Method used to create circle
-     **/
-    private void createOvals(int x, int y, int width, int height) {
-        GOval g = new GOval(x, y, width, height);
-        g.setFillColor(Color.BLACK);
-        g.setFilled(true);
-        add(g);
-    }
 
-    /**
-     * Method used to create rectangle
-     **/
-    private void createRectangle(int width, int height) {
-        GRect r = new GRect(OVALS_CENTER, OVALS_CENTER, width, height);
-        r.setColor(Color.WHITE);
-        r.setFillColor(Color.WHITE);
-        r.setFilled(true);
-        add(r);
-    }
 }

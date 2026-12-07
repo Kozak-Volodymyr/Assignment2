@@ -1,46 +1,94 @@
 package com.shpp.p2p.cs.vkozak.assignment2;
 
-import java.util.Scanner;
+import com.shpp.cs.a.console.TextProgram;
 
 /**
  * Task 1:create console program founding roots of quadratic equation
  **/
-public class Assignment2Part1 {
-    public static void main(String[] args) {
+public class Assignment2Part1 extends TextProgram {
 
-        /* initiate scanner to read values entered by users */
-        Scanner sc = new Scanner(System.in);
-        double a = readNumbers("Please enter your a: ", sc);
-        double b = readNumbers("Please enter your b: ", sc);
-        double c = readNumbers("Please enter your c: ", sc);
-        findRoots(a, b, c);
+    /**
+     * Text for input of user for variable a of square equation
+     */
+    private static final String textForVariable1 = "Please enter a: ";
+
+    /**
+     * Text for input of user for variable b of square equation
+     */
+    private static final String textForVariable2 = "Please enter b: ";
+
+    /**
+     * Text for input of user for variable c of square equation
+     */
+    private static final String textForVariable3 = "Please enter c: ";
+
+    /**
+     * Static variable used to find discriminant
+     */
+    private static final int STATIC_VARIABLE_FOR_FINDING_DISCRIMINANT = 4;
+
+    /**
+     * Static variable used to find roots of square equation
+     */
+    private static final int STATIC_VARIABLE_FOR_FINDING_ROOTS = 2;
+
+    @Override
+    public void run() {
+        String[] arrayOfTextVariables = new String[]{textForVariable1, textForVariable2, textForVariable3};
+        double[] arrayOfVariables = new double[3];
+        for (int index = 0; index < arrayOfTextVariables.length; index++) {
+            double variablePutByUser = readDouble(arrayOfTextVariables[index]);
+            arrayOfVariables[index] = variablePutByUser;
+        }
+
+        if (checkIfItSquareEquation(arrayOfVariables[0]) == true) {
+            checkNumberOfRootsAndSolveThem(arrayOfVariables);
+        }
+
     }
 
     /**
-     * Method used to print out text and read value entered by user
-     **/
-    private static Double readNumbers(String text, Scanner sc) {
-        System.out.print(text);
-        return sc.nextDouble();
+     * Method which check if equation is square
+     */
+    private boolean checkIfItSquareEquation(double variableA) {
+        if (variableA == 0.0) {
+            System.out.println("Equation is not square, try running program again");
+            return false;
+        }
+        return true;
     }
 
+    /**
+     * Method which finds discriminant
+     **/
+    private double findDiscriminants(double variableA, double variableB, double variableC) {
+        return variableB * variableB - STATIC_VARIABLE_FOR_FINDING_DISCRIMINANT * variableA * variableC;
+    }
 
     /**
-     * Method which finds discriminant and use it to find roots of equation
-     **/
-    private static void findRoots(double a, double b, double c) {
-        double discriminant = Math.pow(b, 2) - 4 * a * c;
+     * Method which checks numbers of roots and print them to user
+     */
+    private void checkNumberOfRootsAndSolveThem(double[] arrayWithCoefficientsOfEquation) {
+        double discriminant = findDiscriminants(arrayWithCoefficientsOfEquation[0], arrayWithCoefficientsOfEquation[1], arrayWithCoefficientsOfEquation[2]);
         if (discriminant > 0) {
-            double x1 = (-b + Math.sqrt(discriminant)) / (2 * a);
-            double x2 = (-b - Math.sqrt(discriminant)) / (2 * a);
-            System.out.println("There are two roots: " + x1 + " and " + x2);
+            double root1 = findRoot(arrayWithCoefficientsOfEquation[0], Math.sqrt(discriminant), arrayWithCoefficientsOfEquation[1]);
+            double root2 = findRoot(arrayWithCoefficientsOfEquation[0], -Math.sqrt(discriminant), arrayWithCoefficientsOfEquation[1]);
+            System.out.println("There are two roots: " + root1 + " and " + root2);
         } else if (discriminant == 0) {
-            double x = -b / (2 * a);
-            System.out.println("There is one root: " + x);
+            double root = findRoot(arrayWithCoefficientsOfEquation[0], 0, arrayWithCoefficientsOfEquation[1]);
+            System.out.println("There is one root: " + root);
         } else {
             System.out.println("There are no real roots");
         }
     }
 
+    /**
+     * Method used to find root of equation
+     */
+    private double findRoot(double variableA, double discriminant, double variableB) {
+        return (-variableB + discriminant) / (STATIC_VARIABLE_FOR_FINDING_ROOTS * variableA);
+    }
+
 
 }
+
