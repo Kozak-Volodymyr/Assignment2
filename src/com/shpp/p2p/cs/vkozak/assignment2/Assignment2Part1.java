@@ -10,17 +10,17 @@ public class Assignment2Part1 extends TextProgram {
     /**
      * Text for input of user for variable a of square equation
      */
-    private static final String textForVariable1 = "Please enter a: ";
+    private static final String TEXT_FOR_VARIABLE_A = "Please enter a: ";
 
     /**
      * Text for input of user for variable b of square equation
      */
-    private static final String textForVariable2 = "Please enter b: ";
+    private static final String TEXT_FOR_VARIABLE_B = "Please enter b: ";
 
     /**
      * Text for input of user for variable c of square equation
      */
-    private static final String textForVariable3 = "Please enter c: ";
+    private static final String TEXT_FOR_VARIABLE_C = "Please enter c: ";
 
     /**
      * Static variable used to find discriminant
@@ -34,7 +34,7 @@ public class Assignment2Part1 extends TextProgram {
 
     @Override
     public void run() {
-        String[] arrayOfTextVariables = new String[]{textForVariable1, textForVariable2, textForVariable3};
+        String[] arrayOfTextVariables = new String[]{TEXT_FOR_VARIABLE_A, TEXT_FOR_VARIABLE_B, TEXT_FOR_VARIABLE_C};
         double[] arrayOfVariables = new double[3];
         for (int index = 0; index < arrayOfTextVariables.length; index++) {
             double variablePutByUser = readDouble(arrayOfTextVariables[index]);
